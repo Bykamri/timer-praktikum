@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Timer Hitung Mundur dan Gambar Dinamis</title>
+    <audio id="threshold-sound" src="efek.mp3" preload="auto"></audio>
+    <audio id="time-up-sound" src="efek.mp3" preload="auto" loop></audio>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            background-color: #f4f4f4;
+            overflow: hidden;
+        }
+
+        .container {
+            display: flex;
+            width: 100vw;
+            background-color: #fff;
+            box-shadow: none;
+            border-radius: 0;
+            overflow: hidden;
+        }
+
+        .left-panel {
+            flex: 1;
+            /* This will make the left panel take full width */
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background-color: #e0f7fa;
+            box-sizing: border-box;
+            gap: 20px;
+        }
+
+        .left-panel h1 {
+            font-size: 12vw;
+            color: #333;
+            text-align: center;
+            margin-bottom: 0;
+        }
+
+        .left-panel h1 b {
+            color: #007bff;
+        }
+
+        #timer-display {
+            background-color: #000;
+            color: white;
+            font-weight: bold;
+            padding: 0.15em 0;
+            display: inline-block;
+            line-height: 1;
+            font-size: 19rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            width: 100%;
+            text-align: center;
+        }
+
+        #start-timer-btn {
+            padding: 10px 20px;
+            font-size: 1.5em;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        #start-timer-btn:hover {
+            background-color: #45a049;
+        }
+
+        #reset-timer-btn {
+            padding: 10px 20px;
+            font-size: 1.5em;
+            background-color: #f44336;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            margin-top: 10px;
+        }
+
+        #reset-timer-btn:hover {
+            background-color: #d32f2f;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Kelas baru untuk membuat seluruh body berkedip */
+        /* Kita akan apply animasi ini pada #time-up-overlay */
+        @keyframes bodyBlinker {
+            0% {
+                background-color: white;
+            }
+
+            50% {
+                background-color: red;
+            }
+
+            100% {
+                background-color: white;
+            }
+        }
+
+        /* Styling saat waktu habis: overlay penuh layar dengan teks */
+        #time-up-overlay {
+            position: fixed;
+            /* Menggunakan fixed agar selalu di atas viewport */
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 20vw;
+            /* Ukuran teks besar */
+            font-weight: bold;
+            color: white;
+            /* Teks putih */
+            text-align: center;
+            background-color: white;
+            /* Warna awal untuk animasi */
+            animation: bodyBlinker 0.1s infinite;
+            /* Animasi kedip */
+            z-index: 1000;
+            /* Pastikan di atas elemen lain */
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="left-panel">
+            <h1 style="font-size: 8rem; " id="panel-title"><b>bit.ly/sisdig-minggu-2<i>
+                        <BR></i></b>
+            </h1>
+            <h1 style="font-size: 2rem; " id="work-label"><b>Waktu Pengerjaan<i>
+                        <BR></i></b>
+            </h1>
+            <div id="timer-display"></div>
+            <button id="start-timer-btn">Start Timer</button>
+            <button id="reset-timer-btn">Reset Timer</button>
+        </div>
+    </div>
+
+    <div id="time-up-overlay" class="hidden">Waktu sudah habis!</div>
+
+    <script src="timer.js"></script>
+</body>
+
+</html>
